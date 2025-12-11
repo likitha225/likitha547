@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDENT DETAILS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(-45deg, #f5f7fa, #e0f7fa, #b2ebf2);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        header {
+            background:linear-gradient(135deg, #156363, #00b4b4);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .student-profile {
+            background: linear-gradient(45deg, #156363, #00b4b4);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            margin: 0 auto 1rem;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-grid {
+            padding: 3rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-input {
+            padding: 1rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.1);
+            background: white;
+            transform: translateY(-1px);
+        }
+
+        .checkbox-group {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem;
+            background: linear-gradient(45deg, #156363, #00b4b4);
+            color: white;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .fingerprint-section {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            background:linear-gradient(45deg, #9bf5f5, #47c5c5);
+            border-radius: 16px;
+            margin-top: 1rem;
+        }
+
+        .fingerprint-btn {
+            background:linear-gradient(45deg, #156363, #2f8585);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 1.2rem 2.5rem;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .fingerprint-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(17, 153, 142, 0.4);
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 1.3rem;
+            background:linear-gradient(45deg, #156363, #00b4b4);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(79, 172, 254, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .form-grid {
+                padding: 2rem 1.5rem;
+                gap: 1.25rem;
+            }
+
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                margin: 0.5rem;
+                border-radius: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .form-grid {
+                padding: 1.5rem 1rem;
+            }
+
+            .student-profile {
+                padding: 1.5rem 1rem;
+            }
+
+            .profile-pic {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-user-graduate"></i> STUDENT DETAILS</h1>
+    </header>
+
+    <div class="container">
+        <div class="student-profile">
+            <div class="profile-pic">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h2>Upload Student Picture</h2>
+        </div>
+
+        <form class="form-grid">
+            <div class="form-row">
+                <label class="form-label" for="name">
+                    <i class="fas fa-user"></i> Name
+                </label>
+                <input type="text" id="name" class="form-input" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="dob">
+                    <i class="fas fa-birthday-cake"></i> Date of Birth
+                </label>
+                <input type="date" id="dob" class="form-input" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="address">
+                    <i class="fas fa-map-marker-alt"></i> Address
+                </label>
+                <input type="text" id="address" class="form-input" placeholder="Enter complete address" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="city">City</label>
+                <input type="text" id="city" class="form-input" placeholder="Enter city name" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="exam-place">
+                    <i class="fas fa-school"></i> Exam Center
+                </label>
+                <input type="text" id="exam-place" class="form-input" placeholder="Enter exam center" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="exam-date">
+                    <i class="fas fa-calendar-alt"></i> Exam Date
+                </label>
+                <input type="date" id="exam-date" class="form-input" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="exam-time">
+                    <i class="fas fa-clock"></i> Exam Time
+                </label>
+                <input type="time" id="exam-time" class="form-input" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="duration">Duration</label>
+                <input type="time" id="duration" class="form-input" placeholder="HH:MM" required>
+            </div>
+
+            <div class="form-row">
+                <label class="form-label" for="aadhar">
+                    <i class="fas fa-id-card"></i> Aadhar Number
+                </label>
+                <input type="number" id="aadhar" class="form-input" placeholder="Enter 12-digit Aadhar" required>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="confirm" required>
+                <label for="confirm">I hereby declare that above information is correct</label>
+            </div>
+
+            <div class="fingerprint-section">
+                <label style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: block;">
+                    <i class="fas fa-fingerprint" style="color: #fff;"></i> Confirm your Fingerprint
+                </label>
+                <a href="#" class="fingerprint-btn">
+                    <i class="fas fa-fingerprint"></i> Verify Fingerprint
+                </a>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-check-circle"></i> Submit Details
+            </button>
+        </form>
+    </div>
+</body>
+</html>
+
