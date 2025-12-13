@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #156363;
+            --secondary: #00b4b4;
+            --bg-gradient: linear-gradient(-45deg, #f5f7fa, #e0f7fa, #b2ebf2);
+            --glass-bg: rgba(255,255,255,0.95);
+            --shadow: 0 20px 60px rgba(0,0,0,0.15);
+            --border: 2px solid #e0f7fa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(21,99,99,0.3);
+        }
+
+        nav b { font-size: 1.8rem; letter-spacing: 2px; }
+
+        .hero {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h3 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 1rem 2rem; }
+
+        .section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        input {
+            padding: 1rem;
+            border: var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0,180,180,0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 2rem auto;
+            padding: 1.2rem 2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(21,99,99,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,180,180,0.4);
+        }
+
+        .details-section { 
+            display: none; 
+            animation: slideUp 0.8s ease-out 0.3s both;
+        }
+
+        .details-section.show { display: block; }
+
+        .profile {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            margin: 0 auto 1rem;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-grid {
+            padding: 3rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-input {
+            padding: 1rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 4px rgba(79,172,254,0.1);
+            background: white;
+            transform: translateY(-1px);
+        }
+
+        .form-input[readonly] {
+            background: linear-gradient(90deg, #f0f9f0, #e8f5e8);
+            color: #2d5a2d;
+            font-weight: 500;
+        }
+
+        .checkbox-group {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .fingerprint-section {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(45deg, #9bf5f5, #47c5c5);
+            border-radius: 16px;
+            margin-top: 1rem;
+        }
+
+        .fingerprint-btn {
+            background: linear-gradient(45deg, var(--primary), #2f8585);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            padding: 1.2rem 2.5rem;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .fingerprint-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(17,153,142,0.4);
+        }
+
+        .details-submit {
+            grid-column: 1 / -1;
+            padding: 1.3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .details-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(79,172,254,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; text-align: center; gap: 0.5rem; }
+            nav b { font-size: 1.5rem; }
+            .hero h3 { font-size: 1.6rem; }
+            .container { padding: 0 0.5rem; }
+            .form-grid { padding: 2rem 1.5rem; gap: 1.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            nav { padding: 1rem; }
+            .hero { margin: 1rem; padding: 1.5rem 1rem; }
+            .form-grid { padding: 1.5rem 1rem; }
+            .profile { padding: 1.5rem 1rem; }
+            .profile-pic { width: 100px; height: 100px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav><b>STUDENT REGISTRATION</b></nav>
+    
+    <div class="hero">
+        <h3>Student Registration</h3>
+        <p>Enter your registration number to load details</p>
+    </div>
+
+    <div class="container">
+        <!-- Registration Section - Always Visible (TOP) -->
+        <div class="section" id="regSection">
+            <h4 style="color: var(--primary); margin-bottom: 1.5rem; text-align: center;">
+                <i class="fas fa-key"></i> Enter Registration Number
+            </h4>
+            <form id="regForm">
+                <div class="form-row">
+                    <label for="reg-number">Registration Number:</label>
+                    <input type="text" id="reg-number" name="reg-number" placeholder="Enter Registration Number" required>
+                </div>
+                <button type="submit" class="btn">Load Student Details</button>
+            </form>
+        </div>
+
+        <!-- Details Section - Hidden Initially (BOTTOM) -->
+        <div class="section details-section" id="detailsSection">
+            <div class="profile">
+                <div class="profile-pic"><i class="fas fa-user-circle"></i></div>
+                <h2>Review Student Details</h2>
+                <p style="margin-top: 0.5rem; opacity: 0.9;">Please verify all information is correct</p>
+            </div>
+
+            <form class="form-grid" id="detailsForm">
+                <div class="form-row">
+                    <label class="form-label" for="name"><i class="fas fa-user"></i> Name</label>
+                    <input type="text" id="name" class="form-input" value="John Doe" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="dob"><i class="fas fa-birthday-cake"></i> Date of Birth</label>
+                    <input type="date" id="dob" class="form-input" value="2000-05-15" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                    <input type="text" id="address" class="form-input" value="123 Main Street, Apt 4B" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="city">City</label>
+                    <input type="text" id="city" class="form-input" value="New York" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="exam-place"><i class="fas fa-school"></i> Exam Center</label>
+                    <input type="text" id="exam-place" class="form-input" value="Central High School" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="exam-date"><i class="fas fa-calendar-alt"></i> Exam Date</label>
+                    <input type="date" id="exam-date" class="form-input" value="2025-12-20" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="exam-time"><i class="fas fa-clock"></i> Exam Time</label>
+                    <input type="time" id="exam-time" class="form-input" value="10:00" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="duration">Duration</label>
+                    <input type="time" id="duration" class="form-input" value="02:30" readonly>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="aadhar"><i class="fas fa-id-card"></i> Aadhar Number</label>
+                    <input type="number" id="aadhar" class="form-input" value="123456789012" readonly>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirm" required>
+                    <label for="confirm">I confirm all above information is correct</label>
+                </div>
+
+                <div class="fingerprint-section">
+                    <label style="font-size:1.1rem;font-weight:600;margin-bottom:1rem;display:block;">
+                        <i class="fas fa-fingerprint" style="color:#fff;"></i> Confirm your Identity
+                    </label>
+                    <a href="#" class="fingerprint-btn">
+                        <i class="fas fa-fingerprint"></i> Verify Fingerprint
+                    </a>
+                </div>
+
+                <button type="submit" class="details-submit">
+                    <i class="fas fa-check-circle"></i> Confirm & Submit
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const regNumber = document.getElementById('reg-number').value;
+            
+            if (regNumber) {
+                // Show details section BELOW registration section
+                document.getElementById('detailsSection').classList.add('show');
+                
+                // Update hero text
+                document.querySelector('.hero p').textContent = `Details loaded for Registration #${regNumber}`;
+                
+                // Smooth scroll to details section
+                document.getElementById('detailsSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+
+        document.getElementById('detailsForm').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('Registration confirmed successfully!');
+        });
+    </script>
+</body>
+</html>
+
